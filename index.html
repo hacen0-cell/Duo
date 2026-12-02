@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="DUO PLAY — تحديات وألعاب أونلاين مع الأصدقاء">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>DUO PLAY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>DUO<span class="brand-light">PLAY</span></span></a>
+    <div class="top-actions"><span id="connection" class="connection"><i></i> غير متصل</span><button id="profileBtn" class="avatar" aria-label="الملف الشخصي">?</button></div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> العب. تحدَّ. تواصل.</span>
+        <h1>اللعب أحلى<br><span class="gradient-text">مع صديقك.</span></h1>
+        <p>تحديات ثقافة عامة وألعاب سريعة ومحادثة صوتية مباشرة — كل ذلك في مكان واحد.</p>
+        <div class="hero-pills"><span>✦ لاعبان</span><span>◉ صوت مباشر</span><span>♧ أصدقاء دائمون</span></div>
+      </div>
+      <div class="glass auth-card">
+        <div class="card-heading"><span class="mini-icon">✦</span><div><h2 id="authTitle">أهلاً بك في DUO PLAY</h2><p id="authSubtitle">أنشئ حسابك وابدأ التحدي</p></div></div>
+        <form id="authForm">
+          <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل" minlength="6" required></label>
+          <label id="usernameLabel">اسم اللاعب<input id="username" type="text" maxlength="18" placeholder="مثلاً: Hassan" required></label>
+          <button class="primary-btn full" type="submit" id="authSubmit">إنشاء حساب <span>←</span></button>
+        </form>
+        <p class="switch-auth"><span id="switchText">لديك حساب بالفعل؟</span> <button id="switchAuth">تسجيل الدخول</button></p>
+        <p class="tiny-note">يلزم اتصال بالإنترنت لإنشاء الحساب واللعب مع الآخرين.</p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <div class="welcome-row"><div><span class="eyebrow">مساحتك الاجتماعية</span><h1>مرحباً، <span id="welcomeName" class="gradient-text">لاعب</span> 👋</h1><p>من ستتحدى اليوم؟</p></div><button id="logoutBtn" class="ghost-btn">تسجيل الخروج</button></div>
+      <div class="dashboard-grid">
+        <section class="glass play-panel">
+          <div class="section-title"><div><span class="eyebrow">ابدأ اللعب</span><h2>اختر تحديك</h2></div><span class="sparkle">✧</span></div>
+          <div class="game-grid">
+            <button class="game-card quiz" data-game="quiz"><span class="game-icon">🧠</span><b>ثقافة عامة</b><small>اختبر معلوماتك</small><span class="card-arrow">↗</span></button>
+            <button class="game-card math" data-game="math"><span class="game-icon">➗</span><b>تحدي الحساب</b><small>من الأسرع؟</small><span class="card-arrow">↗</span></button>
+            <button class="game-card memory" data-game="memory"><span class="game-icon">🧩</span><b>الذاكرة</b><small>تذكّر التسلسل</small><span class="card-arrow">↗</span></button>
+            <button class="game-card word" data-game="word"><span class="game-icon">🔤</span><b>خمن الكلمة</b><small>فكّر بذكاء</small><span class="card-arrow">↗</span></button>
+          </div>
+          <div class="room-actions"><button id="createRoom" class="primary-btn">＋ إنشاء غرفة خاصة</button><button id="joinRoom" class="secondary-btn">الانضمام برمز</button></div>
+          <div id="roomNotice" class="notice hidden"></div>
+        </section>
+        <aside class="side-stack">
+          <section class="glass friend-panel">
+            <div class="section-title"><div><span class="eyebrow">ابقوا على تواصل</span><h2>الأصدقاء</h2></div><span class="soft-count" id="friendCount">0</span></div>
+            <form id="friendForm" class="inline-form"><input id="friendName" placeholder="اسم المستخدم للصديق" maxlength="18" required><button aria-label="إضافة صديق">＋</button></form>
+            <div id="friendList" class="friend-list"><div class="empty-state">أضف صديقك للبدء معاً ✨</div></div>
+          </section>
+          <section class="glass invite-panel"><div class="invite-art">🎙️</div><div><b>الصوت يجمعكم</b><p>افتح الميكروفون داخل الغرفة وتحدث بحرية.</p></div></section>
+        </aside>
+      </div>
+      <section class="glass history-panel"><div class="section-title"><div><span class="eyebrow">ارجع متى شئت</span><h2>غرفك الأخيرة</h2></div></div><div id="roomHistory" class="history-list"><div class="empty-state">ستظهر غرفك هنا بعد أول مباراة.</div></div></section>
+    </section>
+  </main>
+
+  <div id="roomModal" class="modal hidden"><div class="glass modal-card"><button class="close-btn" data-close="roomModal">×</button><span class="eyebrow">غرفة خاصة</span><h2 id="roomModalTitle">غرفتك جاهزة</h2><p id="roomModalDesc">شارك الرمز مع صديقك.</p><div class="room-code" id="roomCode">------</div><button id="copyCode" class="secondary-btn full">نسخ الرمز</button><div id="roomMembers" class="member-list"></div><div class="voice-row"><div><b>المحادثة الصوتية</b><small id="voiceStatus">الميكروفون مغلق</small></div><button id="voiceBtn" class="voice-btn">🎙️ تشغيل المايك</button></div><div id="gameArea" class="game-area"><div class="empty-state">اختر لعبة من الصفحة الرئيسية، أو انتظر صديقك.</div></div></div></div>
+
+  <div id="profileModal" class="modal hidden"><div class="glass modal-card small-modal"><button class="close-btn" data-close="profileModal">×</button><span class="eyebrow">حسابك</span><h2 id="profileName">اللاعب</h2><p>اسم المستخدم الذي يمكن لأصدقائك البحث عنه:</p><div class="room-code" id="myUsername">@player</div><button id="copyUsername" class="secondary-btn full">نسخ اسم المستخدم</button></div></div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
